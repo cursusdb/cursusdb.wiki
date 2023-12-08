@@ -131,6 +131,14 @@ users:
 node-reader-size: 10240
 ```
 
+**When using CursusDB in production make sure to use TLS!**
+https://cursusdb.com/documentation#tls-with-certbot
+
+Above is how you'd use Certbot.
+
+**tls-node** means that the cluster is going to connect to a node that listens to TLS.  This can be configured in the .curodeconfig yaml when setting up a node.
+
+
 
 As you can see we add 
 ```
