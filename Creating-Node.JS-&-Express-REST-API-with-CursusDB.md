@@ -134,5 +134,25 @@ gcloud config set project YOUR_PROJ_ID
 
 Again I am using Ubuntu on my home work system.
 
-
+Now let's create a **package.json**
+```
+{
+  "name": "cursusdb-rest-api-example",
+  "description": "Simple REST api example using CursusDB as a database.",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "author": "YOUR NAME OR ORG HERE",
+  "license": "unlicensed",
+  "dependencies": {
+    "express": "^4.17.1"
+  }
+}
+```
 
