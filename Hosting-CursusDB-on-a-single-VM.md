@@ -63,8 +63,13 @@ https://downloads.cursusdb.com/curode/v1.5.2/linux/amd64/curode-v1.5.2-amd64.tar
 
 We will wget to download the tars onto the vm.
 `wget https://downloads.cursusdb.com/cursus/v1.5.2/linux/amd64/cursus-v1.5.2-amd64.tar.gz`
+
 `wget https://downloads.cursusdb.com/curode/v1.5.2/linux/amd64/curode-v1.5.2-amd64.tar.gz`
 ![Screenshot from 2023-12-08 15-49-30](https://github.com/cursusdb/cursusdb/assets/102377168/0ee9b9cd-0fc8-4f94-9c2c-5197e2a9a4b1)
 
 Now we will extrat both tars.
+
 `tar -xzvf cursus-v1.5.2-amd64.tar.gz && tar -xzvf curode-v1.5.2-amd64.tar.gz`
+
+Now we will start up cursus first which is the CursusDB Cluster to configure a shared key, an initial user and a **.cursusconfig** yaml.
+
