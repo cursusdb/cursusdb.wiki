@@ -1,4 +1,4 @@
-In this wiki you will learn how to host CursusDB on a cloud VM instance.  We will start with setting up a cluster, then a node all within the same cloud VM.  For large production applications I'd recommend you have multiple nodes across many VMs.  There will be another wiki for that.
+In this wiki you will learn how to host CursusDB on a cloud VM instance.  We will start with setting up a cluster, then a node all within the same cloud VM.  For large production applications I'd recommend you have multiple nodes across many VMs.  There will be another wiki for that but truly you just add more nodes to your yaml file within your config and you're good to go.  Every node is limited to their configured memory usage(set in .curodeconfig).
 
 
 We will be using Google Cloud Services for this example.  I will be using the LATEST version of Ubuntu with an amd64 architecture for the VM.
