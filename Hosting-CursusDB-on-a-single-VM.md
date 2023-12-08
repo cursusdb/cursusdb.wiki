@@ -165,6 +165,7 @@ Now let's start our CursusDB cluster again.
 
 You are all set with database setup!  Now we can access the CursusDB cluster and start querying it by the external static ip we setup prior.
 
+## Accessing and querying database
 Let's download **curush** the CursusDB shell program to communicate with our cluster.  This is one of the many ways we can communicate with our Cluster.
 ![Screenshot from 2023-12-08 16-03-33](https://github.com/cursusdb/cursusdb/assets/102377168/7ea4af7e-b1d5-42de-86d0-434810f65dd4)
 
