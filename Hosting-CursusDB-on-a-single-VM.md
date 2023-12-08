@@ -5,21 +5,26 @@ We will be using Google Cloud Services for this example.  I will be using the LA
 
 ## Setting up Firewall
 Before creation of any VMs for CursusDB let's create a firewall rule for CursusDB clusters and nodes with a tag of "cursusdb".
+
 ![Screenshot from 2023-12-08 15-28-35](https://github.com/cursusdb/cursusdb/assets/102377168/1144ba7f-d895-449e-a240-31d3b7bf6e65)
 
 Click on create _firewall rule_.
 
 Now let's start creating the firewall rule. 
+
 ![Screenshot from 2023-12-08 15-30-57](https://github.com/cursusdb/cursusdb/assets/102377168/a32dbf85-c26e-49c7-818c-7f5fd581e3fc)
 
 I like to use a priority of 10 and this rule will be of **ingress** type.
+
 ![Screenshot from 2023-12-08 15-32-13](https://github.com/cursusdb/cursusdb/assets/102377168/6690be69-6885-4d69-81d6-b8ef99ff8008)
 
 For ports the defaults on CursusDB are:
 **Cluster:** 7681
+
 **Node:** 7682
 
 So we will specify under TCP 7681 and 7682.
+
 ![Screenshot from 2023-12-08 15-33-33](https://github.com/cursusdb/cursusdb/assets/102377168/a571886d-f9d7-4667-a0eb-c2c45e3ed307)
 
 Then create the rule.
@@ -40,6 +45,7 @@ Under advanced network options put in "cursusdb" the firewall rule tag you creat
 ![Screenshot from 2023-12-08 15-35-58](https://github.com/cursusdb/cursusdb/assets/102377168/237c5a31-62c5-4650-917e-30f333a2b9fe)
 
 Now let's also reserve an external static ip address for the CursusDB cluster we are creating.  We will name it **_cursusdb-cluster-0-external-static-ip_**.
+
 ![Screenshot from 2023-12-08 15-37-12](https://github.com/cursusdb/cursusdb/assets/102377168/447724de-eab3-4a4d-a6b1-d2fe3654a7b5)
 
 Now you're all set, hit create and now let's move onto setting up the VM!.
@@ -62,27 +68,35 @@ https://downloads.cursusdb.com/cursus/v1.5.2/linux/amd64/cursus-v1.5.2-amd64.tar
 https://downloads.cursusdb.com/curode/v1.5.2/linux/amd64/curode-v1.5.2-amd64.tar.gz
 
 We will wget to download the tars onto the vm.
-`wget https://downloads.cursusdb.com/cursus/v1.5.2/linux/amd64/cursus-v1.5.2-amd64.tar.gz`
+```
+wget https://downloads.cursusdb.com/cursus/v1.5.2/linux/amd64/cursus-v1.5.2-amd64.tar.gz
+```
 
-`wget https://downloads.cursusdb.com/curode/v1.5.2/linux/amd64/curode-v1.5.2-amd64.tar.gz`
+```
+wget https://downloads.cursusdb.com/curode/v1.5.2/linux/amd64/curode-v1.5.2-amd64.tar.gz
+```
+
 ![Screenshot from 2023-12-08 15-49-30](https://github.com/cursusdb/cursusdb/assets/102377168/0ee9b9cd-0fc8-4f94-9c2c-5197e2a9a4b1)
 
 Now we will extrat both tars.
 
-`tar -xzvf cursus-v1.5.2-amd64.tar.gz && tar -xzvf curode-v1.5.2-amd64.tar.gz`
+```tar -xzvf cursus-v1.5.2-amd64.tar.gz && tar -xzvf curode-v1.5.2-amd64.tar.gz```
 
 Now we will start up cursus first which is the CursusDB Cluster to configure a shared key, an initial user and a **.cursusconfig** yaml.
-`./cursus`
+
+```./cursus```
+
 ![Screenshot from 2023-12-08 15-52-15](https://github.com/cursusdb/cursusdb/assets/102377168/578ef282-8ce9-4ace-a6c2-b51423db1d05)
 
 After entering a username, password and shared key you will now have a .cursusconfig file.
+
 ![Screenshot from 2023-12-08 15-52-36](https://github.com/cursusdb/cursusdb/assets/102377168/00d52f42-defc-47bc-8713-4a32c3e229b8)
 
 The cluster is telling you to setup at least 1 node.  We will add an internal node in-which we will start shortly.
 
 Let's add the node into the cursusconfig yaml file using nano
 
-`nano .cursusconfig`
+```nano .cursusconfig```
 
 **Before**
 ```
