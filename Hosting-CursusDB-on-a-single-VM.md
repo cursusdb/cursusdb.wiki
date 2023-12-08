@@ -194,6 +194,32 @@ Let's download **curush** the CursusDB shell program to communicate with our clu
 
 https://cursusdb.com/downloads#:~:text=Curush%20%2D%20CursusDB%20Cluster%20Shell
 
+There are multiple OS options.  I'm using Ubuntu at home so here is an example of me querying the database.
+![Screenshot from 2023-12-08 16-13-05](https://github.com/cursusdb/cursusdb/assets/102377168/8f9830d9-660f-4d98-ba66-5869744340f2)
+
+
+You'll get prompted for a username and password to login as a database user.  You have all permissions as the first initial user.  Simply Read and write.
+
+![Screenshot from 2023-12-08 16-14-23](https://github.com/cursusdb/cursusdb/assets/102377168/578d5d49-8937-4296-b0aa-423023a57065)
+
+
+You can also enter invalid credentials as seen above.
+
+Once you enter right credentials, there you are you are now using the CursusDB Shell!
+![Screenshot from 2023-12-08 16-15-23](https://github.com/cursusdb/cursusdb/assets/102377168/0fb4c142-b7bb-4e13-b6e1-d620280b29e2)
+
+
+## Inserting documents
+Let's insert a record into a collection that does not exist yet.  Inserting into a non-existent collection will create it.
+
+``` 
+insert into users({"firstName": "Alex", "lastName": "Padula", "age": 28, "email!": "me@alexpadula.com"});
+```
+
+Every query MUST end with a semi colon.
+
+As you can see I am inserting a json document.  You might also notice one of the keys contains an exclamation mark.  **"email!"**  what I'm stating there is hey if an email with "me@alexpadula" already exists don't create another one.  You can choose to use 'string literal' OR use double quotes "string literal".
+
 
 
 
