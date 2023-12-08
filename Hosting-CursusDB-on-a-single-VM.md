@@ -127,4 +127,22 @@ nodes:
 
 Which is telling the cluster to use 1 node which is internal.
 
+Let's save that and start up our CursusDB node.
+
+If we tried to start up the cluster without any available nodes we would see this with the node internal node:
+![Screenshot from 2023-12-08 15-57-37](https://github.com/cursusdb/cursusdb/assets/102377168/2447491a-4a67-438b-bf2f-b83049738d3f)
+
+
+Alright set's start Curode a CursusDB cluster node.
+```
+./curode
+``` 
+
+![Screenshot from 2023-12-08 15-58-17](https://github.com/cursusdb/cursusdb/assets/102377168/547663eb-29e1-4cf7-9e18-983d9e09c6e8)
+
+So the node is asking you to set a shared key that you have just set previously on your cluster.  They need to be the same.  This key is also used to keep your data encrypted at rest!
+
+
+
+
 
