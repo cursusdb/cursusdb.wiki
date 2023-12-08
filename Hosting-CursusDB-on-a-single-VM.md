@@ -85,7 +85,7 @@ Let's add the node into the cursusconfig yaml file using nano
 `nano .cursusconfig`
 
 **Before**
-`
+```
   GNU nano 7.2                                     .cursusconfig                                               
 nodes: []
 host: 0.0.0.0
@@ -98,7 +98,7 @@ key: QyjlGfs+AMjvqJd/ovUUA1mBZ3yEq72y8xBQw94a96k=
 users:
     - Y3Vyc3VzZGI=:eHkFDKbZhMB/kHgZSOgM4s/q6AArn/H5o2x3w3gNk20=
 node-reader-size: 10240
-`
+```
 
 **After**
 ```
