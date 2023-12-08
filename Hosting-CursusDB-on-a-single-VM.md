@@ -220,6 +220,83 @@ Every query MUST end with a semi colon.
 
 As you can see I am inserting a json document.  You might also notice one of the keys contains an exclamation mark.  **"email!"**  what I'm stating there is hey if an email with "me@alexpadula" already exists don't create another one.  You can choose to use 'string literal' OR use double quotes "string literal".
 
+Now the cluster is gonna give you back a json response.
+```
+{"insert":{"$id":"f7faf075-4a29-497d-b56a-a89a2767ec32","age":28,"email":"me@alexpadula.com","firstName":"Alex","lastName":"Padula"},"message":"Document inserted","statusCode":2000}
+```
+
+You'll see the document is now inserted with also a unique "$id".  This is a unique id across every node.
+
+Let's try to insert the exact same query.  Now mind you, we used an exclamation mark on the **email** key so the value cannot be inserted again within the user collection.
+![Screenshot from 2023-12-08 16-21-40](https://github.com/cursusdb/cursusdb/assets/102377168/e6ad614c-1aaf-4124-8d9c-3bfd347a9ab7)
+
+Ouu, a **document exists 4004**.  Well, a document exists with a key and value of "email" and "me@alexpadula.com".
+
+## Selecting documents
+
+Now that we have inserted 1 document, let's select ALL of them using the * and select action.   Very similar to SQL.
+We will select all from the users collection across every node.
+
+```
+select * from users; 
+```
+
+Mind you the semicolon.
+![Screenshot from 2023-12-08 16-23-49](https://github.com/cursusdb/cursusdb/assets/102377168/350697a3-e166-4ef1-a646-55c83494b205)
+
+Great so as you can see our internal node has 1 document within a user collection.
+
+There are many ways to query for data with CursusDB.
+
+For example in regards to the select action:
+
+We can select all from a collection:
+```
+select * from users;
+```
+
+### Slicing and Paginated Selects
+We can slice up the select.
+``` 
+select 0,1 from users;
+```
+
+``` 
+select 2,3 from users;
+```
+
+This would be used for pagination let's say.
+
+### Limiting
+select 1 from users where name == 'Alex' || name == 'John';
+
+### Combinations of conditionals 
+Conditionals
+* &&
+* ||
+
+select * from users where name == 'Alex' && age == 28;
+select * from users where name == 'Alex' || age == 28;
+select * from users where tags == "tag1";
+select * from users where name == 'Alex' && age == 28 && tags == 'tag1';
+
+
+## Operators
+* >
+* >=
+* <
+* >=
+* ==
+* !=
+## Conditionals
+* &&
+* ||
+## Actions
+* select
+* update
+* delete
+
+
 
 
 
