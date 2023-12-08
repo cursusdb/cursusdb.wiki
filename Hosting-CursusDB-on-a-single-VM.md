@@ -45,3 +45,19 @@ Now let's also reserve an external static ip address for the CursusDB cluster we
 Now you're all set, hit create and now let's move onto setting up the VM!.
 
 ## Configuring VM
+Once you have created your VM.  SSH into it.  I'm gonna SSH into the VM using Google's Cloud Shell.
+
+First thing I'm gonna do is run:
+`sudo apt-get update`
+
+![Screenshot from 2023-12-08 15-46-16](https://github.com/cursusdb/cursusdb/assets/102377168/663d0d10-5289-4abd-8465-74025d46ca18)
+
+Then we will download the latest version of the CursusDB cluster and node binaries for linux amd64.
+![Screenshot from 2023-12-08 15-47-07](https://github.com/cursusdb/cursusdb/assets/102377168/cb8e3808-a942-4cee-a5fa-3be1caf2426e)
+
+**Cluster**
+https://downloads.cursusdb.com/cursus/v1.5.2/linux/amd64/cursus-v1.5.2-amd64.tar.gz
+
+**Node**
+https://downloads.cursusdb.com/curode/v1.5.2/linux/amd64/curode-v1.5.2-amd64.tar.gz
+
