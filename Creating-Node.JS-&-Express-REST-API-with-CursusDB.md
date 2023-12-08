@@ -158,3 +158,90 @@ Now let's create a **package.json**
 }
 ```
 
+**index.js**
+```
+import express from 'express'
+import cursusdb from 'cursusdb-node'
+const app = express();
+
+app.use(express.json());
+
+// Get all posts
+app.get('/posts', async (req, res) => {
+    const results = await cursusdb.Query("select * from posts;")
+    res.send(results)
+});
+
+// Insert new post into posts collection
+app.post('/posts', async (req, res) => {
+    // posts collection json document structure example:
+    // {"title": "Test post 1", "body": "Hello world!"}
+    const results = await cursusdb.Query(`insert into posts(${JSON.stringify(req.body)});`)
+    res.send(results)
+});
+
+// Takes a post title and updates body
+app.put('/posts', async (req, res) => {
+    const results = await cursusdb.Query(`update 1 in posts where title == '${req.body.title}' set body = '${req.body.body}';`)
+    res.send(results)
+    
+});
+
+// Takes a post title and deletes it
+app.delete('/posts', async (req, res) => {
+    const results = await cursusdb.Query(`delete 1 from posts where title == '${req.body.title}';`)
+    res.send(results)
+});
+
+// On end close database connection
+process.on('SIGTERM', () => {
+    cursusdb.Close()
+});
+
+cursusdb.Connect("cdb-cluster0.example.com", "7681", "username", "password", true).then(async () => {
+    console.log("Connected to database cluster.")
+
+}).catch((err) => {
+    console.log(err)
+})
+
+const port = parseInt(process.env.PORT) || 8080;
+app.listen(port, () => {
+  console.log(`listening on port ${port}`);
+});
+```
+
+Now you can restrict access to your cluster but I've made it so I can access it with any IP address.
+
+With that I am able to test locally with Postman.  
+
+To do that you must install everything within **package.json**
+```
+npm install 
+```
+make sure to run within project directory.
+
+Then you simply run
+```
+node index.js
+```
+![Screenshot from 2023-12-08 17-47-57](https://github.com/cursusdb/cursusdb/assets/102377168/8c670eb9-9638-438f-b598-1d16b57cf6c4)
+
+
+**Dockerfile**
+```
+FROM node:18-slim
+WORKDIR /usr/src/app
+COPY package*.json ./
+RUN npm install --only=production
+COPY . ./
+CMD [ "node", "index.js" ]
+```
+
+Now within your directory simply run:
+```
+gcloud run deploy
+```
+
+Configure the name of your service, region, so forth.  Your API is deployed and ready to go.
+
