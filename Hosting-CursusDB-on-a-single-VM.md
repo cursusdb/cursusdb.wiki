@@ -1,0 +1,1 @@
+In this wiki you will learn how to host CursusDB on a cloud VM instance.  We will start with setting up a cluster, then a node all within the same cloud VM.  For large production applications I'd recommend you have multiple nodes across many VMs.  There will be another wiki for that.
