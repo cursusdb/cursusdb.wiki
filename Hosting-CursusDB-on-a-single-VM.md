@@ -142,6 +142,37 @@ Alright set's start Curode a CursusDB cluster node.
 
 So the node is asking you to set a shared key that you have just set previously on your cluster.  They need to be the same.  This key is also used to keep your data encrypted at rest!
 
+![Screenshot from 2023-12-08 15-59-54](https://github.com/cursusdb/cursusdb/assets/102377168/b6fcb2a3-4534-449e-8f47-f56bc45a145a)
+
+As you can see there was no previous data so a new data file will be created at rest.  Let's shutdown the node and start it again to run in the background using &.
+
+``` 
+./curode &
+```
+
+![Screenshot from 2023-12-08 16-01-06](https://github.com/cursusdb/cursusdb/assets/102377168/99270fd4-d18f-45a8-8ecf-6fe553f66617)
+
+As you can see now the node is running in the background and has read previous data into memory!
+
+Now let's start our CursusDB cluster again.
+
+```
+./cursus
+```
+
+![Screenshot from 2023-12-08 16-01-54](https://github.com/cursusdb/cursusdb/assets/102377168/52805f20-1265-4db7-a2c9-4330bc942c6b)
+
+
+You are all set with database setup!  Now we can access the CursusDB cluster and start querying it by the external static ip we setup prior.
+
+Let's download **curush** the CursusDB shell program to communicate with our cluster.  This is one of the many ways we can communicate with our Cluster.
+![Screenshot from 2023-12-08 16-03-33](https://github.com/cursusdb/cursusdb/assets/102377168/7ea4af7e-b1d5-42de-86d0-434810f65dd4)
+
+
+https://cursusdb.com/downloads#:~:text=Curush%20%2D%20CursusDB%20Cluster%20Shell
+
+
+
 
 
 
