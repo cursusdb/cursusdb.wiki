@@ -110,3 +110,29 @@ node-reader-size: 10240
 ```
 
 Now your cluster will run securely.
+
+
+I will be using Google's Cloud Run for this example. This will require a GCS account.  Once you have one you can continue.
+
+
+## Creating Node.JS application
+Let's create a folder for our application and cd into it.
+
+``` 
+mkdir cursusdb-rest-api-example
+cd cursusdb-rest-api-example
+``` 
+
+Now let's initialize gcloud CLI as this is what we will be using to deploy our REST API service.
+``` 
+gcloud init
+```
+
+```
+gcloud config set project YOUR_PROJ_ID
+```
+
+Again I am using Ubuntu on my home work system.
+
+
+
