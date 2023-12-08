@@ -1,1 +1,1 @@
-![cursusdb-fancy-v9](https://github.com/cursusdb/cursusdb/assets/102377168/12a25fdb-94ae-4985-9ac2-d8ade5458816=250x250)
+![cursusdb-fancy-v9](https://github.com/cursusdb/cursusdb/assets/102377168/12a25fdb-94ae-4985-9ac2-d8ade5458816 =250x250)
