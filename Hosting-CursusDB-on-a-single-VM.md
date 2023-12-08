@@ -35,3 +35,8 @@ For machine type use whatever you please for your cluster. As stated I am going 
 ![Screenshot from 2023-12-08 15-25-35](https://github.com/cursusdb/cursusdb/assets/102377168/e98d238e-30cc-43b4-a8fb-520a96f48969)
 
 _Make sure to use amd64 as that's was going to be used in this wiki._
+
+Under advanced network options put in "cursusdb" the firewall rule tag you created.
+![Screenshot from 2023-12-08 15-35-58](https://github.com/cursusdb/cursusdb/assets/102377168/237c5a31-62c5-4650-917e-30f333a2b9fe)
+
+
