@@ -225,7 +225,7 @@ Then you simply run
 ```
 node index.js
 ```
-![Screenshot from 2023-12-08 17-47-57](https://github.com/cursusdb/cursusdb/assets/102377168/8c670eb9-9638-438f-b598-1d16b57cf6c4)
+![Screenshot from 2023-12-08 17-47-57](https://github.com/cursusdb/cursusdb/assets/102377168/35aa997d-d367-4e91-affd-43ec089b2ebb)
 
 
 **Dockerfile**
