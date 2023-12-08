@@ -72,4 +72,59 @@ Now we will extrat both tars.
 `tar -xzvf cursus-v1.5.2-amd64.tar.gz && tar -xzvf curode-v1.5.2-amd64.tar.gz`
 
 Now we will start up cursus first which is the CursusDB Cluster to configure a shared key, an initial user and a **.cursusconfig** yaml.
+`./cursus`
+![Screenshot from 2023-12-08 15-52-15](https://github.com/cursusdb/cursusdb/assets/102377168/578ef282-8ce9-4ace-a6c2-b51423db1d05)
+
+After entering a username, password and shared key you will now have a .cursusconfig file.
+![Screenshot from 2023-12-08 15-52-36](https://github.com/cursusdb/cursusdb/assets/102377168/00d52f42-defc-47bc-8713-4a32c3e229b8)
+
+The cluster is telling you to setup at least 1 node.  We will add an internal node in-which we will start shortly.
+
+Let's add the node into the cursusconfig yaml file using nano
+
+`nano .cursusconfig`
+
+**Before**
+`
+  GNU nano 7.2                                     .cursusconfig                                               
+nodes: []
+host: 0.0.0.0
+tls-node: false
+tls-cert: ""
+tls-key: ""
+tls: false
+port: 7681
+key: QyjlGfs+AMjvqJd/ovUUA1mBZ3yEq72y8xBQw94a96k=
+users:
+    - Y3Vyc3VzZGI=:eHkFDKbZhMB/kHgZSOgM4s/q6AArn/H5o2x3w3gNk20=
+node-reader-size: 10240
+`
+
+**After**
+`
+  GNU nano 7.2                                     .cursusconfig                                               
+nodes:
+    - 0.0.0.0:7682
+host: 0.0.0.0
+tls-node: false
+tls-cert: ""
+tls-key: ""
+tls: false
+port: 7681
+key: QyjlGfs+AMjvqJd/ovUUA1mBZ3yEq72y8xBQw94a96k=
+users:
+    - Y3Vyc3VzZGI=:eHkFDKbZhMB/kHgZSOgM4s/q6AArn/H5o2x3w3gNk20=
+node-reader-size: 10240
+`
+
+
+As you can see we add 
+`
+nodes:
+    - 0.0.0.0:7682
+`
+
+
+Which is telling the cluster to use 1 node which is internal.
+
 
