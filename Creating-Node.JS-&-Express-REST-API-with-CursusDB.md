@@ -12,7 +12,7 @@ I like to use Certbot for this step but mind you, you will need an FQDN;  Say so
 Go to your DNS provider, select a domain and for A-NAME do something fancy like "cdb-cluster0" pointing to your CursusDB cluster.
 ![Screenshot from 2023-12-08 16-47-58](https://github.com/cursusdb/cursusdb/assets/102377168/4ee0d6c8-33cc-47a9-8e0c-ad0b8fb7e215)
 
-### Configure Certbot
+### Configure Certbot and Cluster
 Let's SSH into the VM we created previously in the "Hosting-CursusDB-on-a-single-VM" wiki.
 We will setup TLS for our cluster.
 
