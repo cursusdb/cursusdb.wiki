@@ -150,6 +150,7 @@ Now let's create a **package.json**
   },
   "author": "YOUR NAME OR ORG HERE",
   "license": "unlicensed",
+  "type": "module",
   "dependencies": {
     "express": "^4.17.1",
     "cursusdb-node": "^0.0.4"
