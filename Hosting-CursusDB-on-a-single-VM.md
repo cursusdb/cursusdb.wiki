@@ -39,4 +39,9 @@ _Make sure to use amd64 as that's was going to be used in this wiki._
 Under advanced network options put in "cursusdb" the firewall rule tag you created.
 ![Screenshot from 2023-12-08 15-35-58](https://github.com/cursusdb/cursusdb/assets/102377168/237c5a31-62c5-4650-917e-30f333a2b9fe)
 
+Now let's also reserve an external static ip address for the CursusDB cluster we are creating.  We will name it **_cursusdb-cluster-0-external-static-ip_**.
+![Screenshot from 2023-12-08 15-37-12](https://github.com/cursusdb/cursusdb/assets/102377168/447724de-eab3-4a4d-a6b1-d2fe3654a7b5)
 
+Now you're all set, hit create and now let's move onto setting up the VM!.
+
+## Configuring VM
