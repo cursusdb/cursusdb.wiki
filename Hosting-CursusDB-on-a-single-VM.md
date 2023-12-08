@@ -3,7 +3,7 @@ In this wiki you will learn how to host CursusDB on a cloud VM instance.  We wil
 
 We will be using Google Cloud Services for this example.  I will be using the LATEST version of Ubuntu with an amd64 architecture for the VM.
 
-## Setting up Fire wall
+## Setting up Firewall
 Before creation of any VMs for CursusDB let's create a firewall rule for CursusDB clusters and nodes with a tag of "cursusdb".
 ![Screenshot from 2023-12-08 15-28-35](https://github.com/cursusdb/cursusdb/assets/102377168/1144ba7f-d895-449e-a240-31d3b7bf6e65)
 
@@ -23,6 +23,9 @@ So we will specify under TCP 7681 and 7682.
 ![Screenshot from 2023-12-08 15-33-33](https://github.com/cursusdb/cursusdb/assets/102377168/a571886d-f9d7-4667-a0eb-c2c45e3ed307)
 
 Then create the rule.
+
+## Setting up Firewall
+If you want to create static ip addresses now you can do so or follow how I do it during VM creation.
 
 ## Creating VM
 We will create a vm named cursusdb-cluster-0
