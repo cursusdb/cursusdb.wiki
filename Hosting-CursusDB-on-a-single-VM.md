@@ -297,8 +297,27 @@ select * from users where name == 'Alex' && age == 28 && tags == 'tag1';
 * delete
 
 
+## Updating documents
+
+Examples
+```
+update 1 in users where age >= 28 set name = 'Josie';
+update * in users where age > 24 && name == 'Alex' set name = 'Josie', age = 52;
+...
+```
 
 
+## Deleting documents
+```
+delete * from users where age >= 28 || age < 32;
+delete 0,5 from users where age > 28 && name == 'Alex';
+...
+```
+
+What goes for selects mainly go for the other actions as well in regards to operators and conditionals.
+
+
+I hope you enjoy CursusDB !
 
 
 
