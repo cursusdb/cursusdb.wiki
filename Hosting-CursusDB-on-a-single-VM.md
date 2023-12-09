@@ -166,10 +166,41 @@ So the node is asking you to set a shared key that you have just set previously 
 
 ![Screenshot from 2023-12-08 15-59-54](https://github.com/cursusdb/cursusdb/assets/102377168/b6fcb2a3-4534-449e-8f47-f56bc45a145a)
 
-As you can see there was no previous data so a new data file will be created at rest.  Let's shutdown the node and start it again to run in the background using &.
+As you can see there was no previous data so a new data file will be created at rest.  Let's shutdown the node and start it again to run in the background using a service.
 
+create a **curode.service** file
+```
+ sudo nano /etc/systemd/system/curode.service
+```
+
+```
+[Unit]
+Description=CursusDB Cluster Node Service
+
+[Service]
+WorkingDirectory=/opt/cursusdb
+ExecStart=/opt/cursusdb/curode
+
+Restart=always
+RestartSec=3
+```
+
+Move curode and cursus into /opt/ directory
+```
+sudo mkdir /opt/cursusdb
+sudo mv curode /opt/cursusdb
+sudo mv curode.log /opt/cursusdb
+sudo mv .curodeconfig /opt/cursusdb
+
+sudo mv cursus /opt/cursusdb
+sudo mv cursus.log /opt/cursusdb
+sudo mv .cursusconfig /opt/cursusdb
+```
+
+
+Reload systemctl daemon
 ``` 
-./curode &
+sudo systemctl daemon-reload
 ```
 
 ![Screenshot from 2023-12-08 16-01-06](https://github.com/cursusdb/cursusdb/assets/102377168/99270fd4-d18f-45a8-8ecf-6fe553f66617)
