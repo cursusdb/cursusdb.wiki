@@ -203,6 +203,28 @@ Reload systemctl daemon
 sudo systemctl daemon-reload
 ```
 
+Start the service and enable to run in background and on restart.
+
+Start your service
+```
+sudo systemctl start curode.service
+```
+
+To check the status of your service
+```
+sudo systemctl status curode.service
+```
+
+To enable your service on every reboot
+```
+sudo systemctl enable curode.service
+```
+
+To disable your service on every reboot
+```
+sudo systemctl disable curode.service
+```
+
 ![Screenshot from 2023-12-08 16-01-06](https://github.com/cursusdb/cursusdb/assets/102377168/99270fd4-d18f-45a8-8ecf-6fe553f66617)
 
 As you can see now the node is running in the background and has read previous data into memory!
