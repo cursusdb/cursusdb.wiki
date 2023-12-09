@@ -161,14 +161,15 @@ Now let's create a **package.json**
 **index.js**
 ```
 import express from 'express'
-import cursusdb from 'cursusdb-node'
+import cluster from 'cursusdb-node'
+
 const app = express();
 
 app.use(express.json());
 
 // Get all posts
 app.get('/posts', async (req, res) => {
-    const results = await cursusdb.Query("select * from posts;")
+    const results = await cluster.query("select * from posts;")
     res.send(results)
 });
 
@@ -176,29 +177,29 @@ app.get('/posts', async (req, res) => {
 app.post('/posts', async (req, res) => {
     // posts collection json document structure example:
     // {"title": "Test post 1", "body": "Hello world!"}
-    const results = await cursusdb.Query(`insert into posts(${JSON.stringify(req.body)});`)
+    const results = await cluster.query(`insert into posts(${JSON.stringify(req.body)});`)
     res.send(results)
 });
 
 // Takes a post title and updates body
 app.put('/posts', async (req, res) => {
-    const results = await cursusdb.Query(`update 1 in posts where title == '${req.body.title}' set body = '${req.body.body}';`)
+    const results = await cluster.query(`update 1 in posts where title == '${req.body.title}' set body = '${req.body.body}';`)
     res.send(results)
     
 });
 
 // Takes a post title and deletes it
 app.delete('/posts', async (req, res) => {
-    const results = await cursusdb.Query(`delete 1 from posts where title == '${req.body.title}';`)
+    const results = await cluster.query(`delete 1 from posts where title == '${req.body.title}';`)
     res.send(results)
 });
 
 // On end close database connection
 process.on('SIGTERM', () => {
-    cursusdb.Close()
+    cluster.close()
 });
 
-cursusdb.Connect("cdb-cluster0.example.com", "7681", "username", "password", true).then(async () => {
+cluster.connect("cdb-cluster0.example.com", "7681", "cursusdb", "password", true).then(async (c) => {
     console.log("Connected to database cluster.")
 
 }).catch((err) => {
@@ -209,6 +210,7 @@ const port = parseInt(process.env.PORT) || 8080;
 app.listen(port, () => {
   console.log(`listening on port ${port}`);
 });
+
 ```
 
 Now you can restrict access to your cluster but I've made it so I can access it with any IP address.
@@ -246,4 +248,4 @@ gcloud run deploy
 Configure the name of your service, region, so forth.  Your API is deployed and ready to go.
 
 
-**Project Files:** https://downloads.cursusdb.com/cursusdb-rest-api-example.zip
+**Project Files:** https://downloads.cursusdb.com/cursusdb-nodejs-rest-api-example.zip
