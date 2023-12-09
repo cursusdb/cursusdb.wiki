@@ -213,6 +213,18 @@ app.listen(port, () => {
 
 ```
 
+If you want to join all results from nodes you can do something like below say for selecting all posts.  Mind you the cluster is limited a response buffer so you can't just select 1 million documents.  PAGINATE.
+
+```
+    const results = await cluster.query("select * from posts;")
+
+    let joined = []
+
+    JSON.parse(results).forEach((n) => {
+        joined = joined.concat(n[Object.keys(n)[0]])
+    })
+```
+
 Now you can restrict access to your cluster but I've made it so I can access it with any IP address.
 
 With that I am able to test locally with Postman.  
