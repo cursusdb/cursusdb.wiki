@@ -1,0 +1,1 @@
+If you would like to contribute to CursusDB please create a PR and it will be reviewed.
