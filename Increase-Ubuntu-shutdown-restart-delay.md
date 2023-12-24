@@ -3,6 +3,7 @@ Check if you have option
 `grep DefaultTimeoutStopSec /etc/systemd/system.conf`
 
 You should see
+
 `#DefaultTimeoutStopSec=90s`
 
 Let's change it to 2 minutes for this example
