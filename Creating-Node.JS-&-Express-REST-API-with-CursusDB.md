@@ -96,7 +96,9 @@ node-reader-size: 10240
 **AFTER**
 ```
 nodes:
-    - 0.0.0.0:7682
+    - host: 0.0.0.0
+      port: 7682
+      replicas: []
 host: 0.0.0.0
 tls-node: false
 tls-cert: "/etc/letsencrypt/live/cdb-cluster0.example.com/fullchain.pem"
