@@ -7,7 +7,11 @@ A .cursusconfig yaml file is created when a Cluster is started for the first tim
 ```
 # nodes are where your cluster will query for data.
 nodes:
-    - 0.0.0.0:7682
+    - host: 0.0.0.0
+      port: 7682
+      replicas: # node replicas
+      - host: 0.0.0.0
+        port: 7683
 # host is your cluster host, default is 0.0.0.0, shouldn't be changed really
 host: 0.0.0.0
 # tls-node is the cluster connecting to nodes via TLS?
@@ -29,6 +33,10 @@ users:
     - YWxleA==:7V8VGHNwVTVC7EktlWS8V3kS/xkLvRg/oODmOeIukDY=
 # Default reader size is 2mb.  This is the max size of a response the cluster can get back per node.
 node-reader-size: 2097152
+# Join all node responses
+join-responses: true
+# log to file ?
+logging: false
 ```
 
 ### Curode - CursusDB Cluster Node
@@ -37,6 +45,10 @@ node-reader-size: 2097152
 A .curodeconfig yaml file is created when a Node is started for the first time.  A node will ask you to provide the shared key you setup on the cluster.  Mind you every node must share the same key, so make you sure you enter it right.
 
 ```
+# replicas for node
+replicas:
+  - host: 0.0.0.0
+    port: 7683
 # tls cert node will use
 tls-cert: ""
 # tls key node will use
@@ -53,4 +65,6 @@ key: QyjlGfs+AMjvqJd/ovUUA1mBZ3yEq72y8xBQw94a96k=
 max-memory: 10240
 # max log file lines.  Default is 1000 lines and then the log file will clear/truncate
 log-max-lines: 1000
+# log to file ?
+logging: false
 ```
