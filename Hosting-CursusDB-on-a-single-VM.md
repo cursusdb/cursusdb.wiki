@@ -118,7 +118,9 @@ node-reader-size: 10240
 ```
   GNU nano 7.2                                     .cursusconfig                                               
 nodes:
-    - 0.0.0.0:7682
+    - host: 0.0.0.0
+      port: 7682
+      replicas: []
 host: 0.0.0.0
 tls-node: false
 tls-cert: ""
