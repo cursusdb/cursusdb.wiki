@@ -1,3 +1,7 @@
+**# OLD REFER TO CURSUSDB DOCS**
+**# https://cursusdb.com/documentation**
+
+
 ### Cursus - CursusDB Cluster
 **.cursusconfig**
 
