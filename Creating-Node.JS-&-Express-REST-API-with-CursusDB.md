@@ -1,3 +1,5 @@
+# **OLD REFER TO CURSUSDB DOCS - https://cursusdb.com/documentation**
+
 In this wiki you will learn how to take what we did on the initial setup here:
 https://github.com/cursusdb/cursusdb/wiki/Hosting-CursusDB-on-a-single-VM
 
