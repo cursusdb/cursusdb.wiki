@@ -1,5 +1,4 @@
-**# OLD REFER TO CURSUSDB DOCS**
-**# https://cursusdb.com/documentation**
+# **OLD REFER TO CURSUSDB DOCS - https://cursusdb.com/documentation**
 
 
 ### Cursus - CursusDB Cluster
