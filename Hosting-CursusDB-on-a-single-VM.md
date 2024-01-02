@@ -1,4 +1,4 @@
-PRETTY OLD REFER TO CURSUSDB DOCS - https://cursusdb.com/documentation
+# **PRETTY OLD REFER TO CURSUSDB DOCS - https://cursusdb.com/documentation**
 
 In this wiki you will learn how to host CursusDB on a cloud VM instance.  We will start with setting up a cluster, then a node all within the same cloud VM.  For large production applications I'd recommend you have multiple nodes across many VMs.  There will be another wiki for that but truly you just add more nodes to your yaml file within your **.cursusconfig** and you're good to go.  Every node is limited to their configured memory usage(set in .curodeconfig).
 
